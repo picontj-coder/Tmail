@@ -1,6 +1,6 @@
 # Tmail
 
-> 🤖 **AI 全栈编写说明**：本项目的前端 UI 设计、矢量 Logo、后端 Cloudflare Worker 架构、D1/R2 存储逻辑、安全加固与免 Node.js 一键部署脚本，均由 **AI（Antigravity / Google DeepMind）** 全程协作编写与构建。
+> 🤖 **AI 全栈编写说明**：**Tmail（个人私有邮箱管理）** 的前端 UI 设计、矢量 Logo、后端 Cloudflare Worker 架构、D1/R2 存储逻辑、安全加固与免 Node.js 一键部署脚本，均由 **AI（Antigravity / Google DeepMind）** 全程协作编写与构建。
 
 ![Tmail 界面预览](docs/preview.png)
 
