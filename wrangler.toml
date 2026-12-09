@@ -1,0 +1,39 @@
+name = "tmail"
+main = "src/index.js"
+compatibility_date = "2024-11-27"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# 自定义网站访问域名（运行 scripts/deploy.sh 时可直接输入自动配置，或取消下方注释手动填写）
+# routes = [
+#   { pattern = "mail.yourdomain.com", custom_domain = true }
+# ]
+
+# Cloudflare D1 数据库绑定（运行 scripts/deploy.sh 会自动替换 database_id）
+[[d1_databases]]
+binding = "DB"
+database_name = "tmail-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# Cloudflare R2 对象存储绑定（用于接收与发送完整邮件附件，免费额度 10GB/月）
+[[r2_buckets]]
+binding = "ATTACHMENTS"
+bucket_name = "tmail-attachments"
+
+# Cron 定时触发器：每 10 分钟清理已到期的临时邮箱（未设置过期时间的永久邮箱不受任何影响）
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+APP_NAME = "TMail"
+# 是否允许公开注册新用户 ("true" 开启 | "false" 关闭；无任何用户时始终允许注册首位管理员；管理员也可在后台随时动态切换)
+ALLOW_REGISTRATION = "false"
+# 管理员初始化密钥（部署后建议执行 npx wrangler secret put ADMIN_SECRET 覆盖为强密码）
+ADMIN_SECRET = "tmail-admin-2026"
+# 默认占位域名列表（逗号分隔），运行 deploy.sh 时可自动追加你的自有域名，管理员也可在后台无限新增
+DEFAULT_DOMAINS = "yourdomain.com"
+# Resend 发信 API Key（建议通过 npx wrangler secret put RESEND_API_KEY 设置；未配置时自动降级为本地演示发送）
+RESEND_API_KEY = "REPLACE_WITH_YOUR_RESEND_API_KEY"

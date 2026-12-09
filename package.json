@@ -1,0 +1,21 @@
+{
+  "name": "tmail-cf",
+  "version": "4.0.0",
+  "description": "TMail v4 - Cloudflare Workers + D1 + R2 Multi-User Multi-Domain Email System (Send/Receive, R2 Attachments, Optional Auto-Delete, Responsive Gmail UI)",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:win": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/deploy.ps1",
+    "db:init:local": "wrangler d1 execute tmail-db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute tmail-db --remote --file=./schema.sql"
+  },
+  "dependencies": {
+    "hono": "^4.6.14",
+    "postal-mime": "^2.4.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "wrangler": "^3.91.0"
+  }
+}
