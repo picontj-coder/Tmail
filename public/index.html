@@ -2007,8 +2007,6 @@
           const isSelected = currentEmail && Number(currentEmail.id) === Number(m.id);
           const listOtp = m.otp_code || extractOtpCode(m.subject, m.snippet, '');
           const peerAddr = m.direction === 'outbound' ? m.to_address : m.from_address;
-          const ownAddr = m.direction === 'outbound' ? m.from_address : m.recipient_address;
-          const showOwnHint = String(currentMailboxId) === 'all' && ownAddr && ownAddr !== peerAddr;
           return `
             <div id="email-row-${m.id}" class="email-row ${m.is_read ? '' : 'unread'} ${isSelected ? 'selected' : ''}" onclick="openEmail(${m.id})">
               <div class="mobile-avatar">${esc(avatarChar)}</div>
@@ -2018,7 +2016,6 @@
               <button class="star-btn ${m.is_starred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar(${m.id}, ${m.is_starred ? 0 : 1})">${m.is_starred ? '★' : '☆'}</button>
               <div class="col-tag" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:transparent;padding:0;">
                 <span style="background:rgba(66,133,244,0.18);color:var(--blue);padding:2px 7px;border-radius:6px;white-space:normal;word-break:break-all;line-height:1.35;cursor:pointer;" title="点击复制${m.direction === 'outbound' ? '收件人' : '发件人'}邮箱" onclick="event.stopPropagation(); copyTextSafe('${esc(peerAddr)}', '✅ 已复制：${esc(peerAddr)}')">${esc(peerAddr)}</span>
-                ${showOwnHint ? `<span style="font-size:11px;color:var(--text-secondary);white-space:normal;word-break:break-all;">→ ${esc(ownAddr)}</span>` : ''}
                 ${listOtp ? `<button class="list-otp-btn" style="margin-top:0;" onclick="event.stopPropagation(); copyOtpCode('${esc(listOtp)}')" title="点击一键复制验证码">🔑 ${esc(listOtp)} · 复制</button>` : ''}
               </div>
             </div>`;
