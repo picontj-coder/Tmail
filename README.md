@@ -1,39 +1,28 @@
-# TMail v4 全功能云端邮箱系统（支持自定义网站域名 + Cloudflare 全栈）
+# Tmail
+
+> 🤖 **AI 全栈编写说明**：本项目的前端 UI 设计、矢量 Logo、后端 Cloudflare Worker 架构、D1/R2 存储逻辑、安全加固与免 Node.js 一键部署脚本，均由 **AI（Antigravity / Google DeepMind）** 全程协作编写与构建。
+
+![Tmail 界面预览](docs/preview.png)
+
+---
 
 ## 核心特性
-- **自有域名一键绑定**：运行部署脚本时直接输入你的网站域名（如 `mail.yourdomain.com`）与邮箱后缀域名（如 `yourdomain.com`），自动配置 Cloudflare Custom Domain 与 HTTPS 证书。
-- **公开注册开关控制**：默认仅允许创建首个管理员账号，注册后自动关闭公开注册（隐藏注册入口并拒绝未授权注册）；管理员可在后台顶部栏随时一键切换开启/关闭注册。
-- **多用户隔离 & 无限多域名**：支持多账号独立注册登录，首位注册用户自动成为管理员，可在后台无限新增域名。
-- **R2 附件收发**：完整邮件附件存入 Cloudflare R2（10GB/月免费），支持图片灯箱在线预览与一键下载。
-- **可选自动删除邮箱**：新建邮箱**默认永久有效（永不自动删除）**，也可按需设置为 10 分钟 / 1 小时 / 24 小时 / 7 天 / 30 天后由 Cron 自动销毁。
-- **支持发邮件与回复**：接入 Resend API（免费 3,000 封/月）支持向全网发信与携带附件；未配置 Key 时自动降级为演示模式。
-- **手机 + 电脑双端自适应**：桌面端 5 列 Grid 对齐；手机端抽屉侧边栏、三行卡片列表、悬浮写信按钮与底部弹窗。
 
-## 一键部署步骤
-1. 安装 **Node.js 18+**，确保你的自有域名已托管在 Cloudflare，并在 Cloudflare 控制台左侧 **R2** 页面点击激活免费 R2 服务。
-2. **Windows 一键部署**：
-   直接双击项目根目录的 `deploy.bat`，或在 PowerShell 中运行：
-   ```powershell
-   npm run deploy:win
-   ```
-   **Linux / macOS 一键部署**：
-   ```bash
-   chmod +x scripts/deploy.sh
-   ./scripts/deploy.sh
-   ```
-3. 脚本启动后会提示你输入：
-   - **网站访问域名**：如 `mail.yourdomain.com`（留空则使用默认 `*.workers.dev`）。
-   - **邮箱后缀域名**：如 `yourdomain.com`（多个用英文逗号分隔，留空保留占位域名）。
-4. 等待部署完成后，约 1 分钟即可通过 `https://你的网站域名` 打开 TMail，注册首个管理员账号。
+- **三栏自适应 + 双流光主题**：左侧「写邮件 / 新建邮箱 / 我的邮箱与分组」，中间「6 大文件夹栏 + 搜索 + 邮件列表」，右侧「全高正文阅读与 R2 附件预览」，支持深色 / 浅色 Gemini 风格液态流光一键切换与手机端自适应。
+- **邮箱分组、批量创建与批量管理**：支持自由创建分组、实时搜索邮箱、一次批量创建最多 50 个邮箱，以及批量删除 / 移组 / 改期 / 复制（全选自动跳过折叠分组，防止误删）。
+- **验证码全文提取 & 列表一键复制**：后端自动扫描整封邮件提取验证码，收件箱列表直接展示一键复制按钮，无需点开邮件；顶部与列表邮箱地址点击即复制。
+- **自动静默收信 + Gmail 风格已读/未读**：每 5 秒后台自动静默同步新邮件（同时保留手动刷新），未读蓝点高对比展示，支持一键标为未读。
+- **多用户接码注册 + 管理员审批与配额控制**：统一以邮箱作为账号，接码注册后需管理员同意方可登录；支持忘记密码接码重置；管理员可切换任意用户视角查看，并单独设置每个普通用户的每日建邮箱上限、每日发信上限、是否允许发信及可用域名。
+- **Cloudflare 全家桶 + Resend（免 Node.js 部署）**：依托 Cloudflare Workers + D1 + R2 + Email Routing 与 Resend 免费额度，零服务器费用，Windows 双击 `deploy.bat` 即可通过官方 API 一键部署上线。
 
-## 接入真实收信（Cloudflare Email Routing）
-1. 进入 Cloudflare 域名控制台 → **电子邮件 (Email) → Email Routing**，点击启用并自动添加 MX/TXT 解析。
-2. 进入 **路由规则 (Routing rules)**，编辑 **Catch-all 地址**，操作选择 **发送到 Worker (Send to a Worker)**，目标选择 **`tmail`** 并保存。
+---
 
-## 接入真实发信（Resend）
-1. 注册 [Resend](https://resend.com)，添加并验证你的发信域名（配置 SPF/DKIM 记录）。
-2. 创建 API Key，在项目根目录执行：
-   ```bash
-   npx wrangler secret put RESEND_API_KEY
-   ```
-3. 粘贴 Key 回车即可启用全网发信功能。
+## 快速部署与复用
+
+详细步骤（包含 Cloudflare 域名托管、激活 R2、创建 API Token、Email Routing 收信路由、Resend 发信配置、本地预览与安全检查清单）请直接查阅：
+
+👉 **[部署与复用完整指南.md](./部署与复用完整指南.md)**
+
+### Windows 免 Node.js 快捷入口
+- **本地启动预览**：双击 `preview.bat`（打开 `http://127.0.0.1:8787`）
+- **一键部署到 Cloudflare**：双击 `deploy.bat`
